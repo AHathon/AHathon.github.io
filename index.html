@@ -373,6 +373,38 @@
             <a href="valkyrie.html" target="_blank"></a>
         </div>
 
+        <div class="flex-container project-with-link">
+            <div class="img-container">
+                <img src="./src/img/libprocgen_editor.png" alt="libprocgen sample scene in the Godot editor">
+            </div>
+            <div class="text-box">
+                <h4 class="tags">
+                    <span>C++</span>
+                    <span>Godot</span>
+                    <span>GDExtension</span>
+                    <span>Godot Shading Language</span>
+                    <span>Multithreading</span>
+                    <span>Procedural Generation</span>
+                    <span>Physics Simulation</span>
+                </h4>
+                <h3>Procedural<br>Worlds</h3>
+            </div>
+            <p>
+                libprocgen is a C++ framework for Godot 4 that generates whole planets you can fly to and walk on:
+                terrain, climate, rivers and seas, forests, sky and weather, all in orbit under N-body gravity.
+                <br><br>
+                Terrain streams through a spherical quadtree LOD with crack-free seams, built on worker threads into a
+                cache so revisits are free. Hydraulic erosion bakes on every core yet gives the same result on any machine,
+                and the whole world comes from one master seed, verified by bit-exact regression tests. Rendering includes
+                atmospheric scattering, volumetric clouds, and ray-traced imposters for distant planets.
+            </p>
+            <button class="secondary-btn">
+                See more
+                <img src="src/img/icon-open.svg" alt="">
+            </button>
+            <a href="procgen.html" target="_blank"></a>
+        </div>
+
         <div class="flex-container even">
             <div class="img-container">
                 <img class="symbolic-icon" src="./src/img/medbot-icon.svg" alt="">
@@ -425,33 +457,6 @@
                 SolidWorks. I’ve written the arduino program using a custom protocol that
                 would allow for transmitters to single out certain pagers if need be.
                 The pagers went into use on the production floor and greatly improved manufacturing yield.
-            </p>
-        </div>
-
-        <div class="flex-container">
-            <div class="img-container">
-                <img class="symbolic-icon" src="./src/img/planet-icon.svg" alt="">
-            </div>
-            <div class="text-box">
-                <h4 class="tags">
-                    <span>C++</span>
-                    <span>Godot</span>
-                    <span>gdextension</span>
-                    <span>Quad trees</span>
-                    <span>Node Graphs</span>
-                    <span>Procedural Generation</span>
-                </h4>
-                <h3>Procedural<br>Generation
-                    <!-- <img src="src/img/icon-open.svg" alt=""> -->
-                </h3>
-            </div>
-            <p>
-                A procedural generation library I originally started developing in order to learn data structures 
-                like quad trees for LOD and generators such as perlin noise. It quickly evolved as 
-                I dove deeper down the rabbithole of planetary generation.
-                <br><br>
-                I began porting it to Godot via gdextension to leverage node graphs as a 
-                means to generate terrain.
             </p>
         </div>
 

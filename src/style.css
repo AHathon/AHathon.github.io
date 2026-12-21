@@ -911,6 +911,10 @@ section.projects .wrapper .text-box {
 .project-col .tags {
     margin-top: 1.618rem;
 }
+.project-col img {
+    max-width: 100%;
+    height: auto;
+}
 .project-col .imgDesc{
     font-size: 0.9rem;
     font-style: italic;
