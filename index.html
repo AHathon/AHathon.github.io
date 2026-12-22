@@ -52,346 +52,557 @@
     <link rel="stylesheet" href="src/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;family=Oswald:wght@200;300;400;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&amp;family=Oswald:wght@200;300;400;500;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
     <script src="src/menu.js" defer></script>
 </head>
+
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="morph-background" id="canvas" aria-hidden="true">
+    <canvas></canvas>
+</div>
+
 <button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Open menu" hidden></button>
 <nav class="main-nav" id="menu" aria-label="Main">
     <ul>
         <li><a href="#homeTitle">Home</a></li>
         <li><a href="#about">About</a></li>
-        <li><a href="#credentials">Experience</a></li>
+        <li><a href="#credentials">Credentials</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact / <span>Résumé</span></a></li>
+        <li><a href="#contact">CONTAct /<span>resume</span></a></li>
     </ul>
 </nav>
 
-<div class="morph-background" aria-hidden="true">
-    <canvas></canvas>
-</div>
 <main id="main">
+
+<!----------- HOME -------->
+
 <section class="home" id="homeTitle">
-    <div class="intro">
-        <p class="location">Onset, Massachusetts</p>
-        <h1>Adam Hathon</h1>
-        <p class="summary">I build robot cells and write test software in C, C++ and C#. At Tech-Etch, I doubled capacity for a medical circuit operation by combining assembly and electrical testing in one cell.</p>
-        <div class="actions">
-            <a class="button" href="src/Adam_Hathon_-_Resume.pdf">View résumé <img src="src/img/pdf-icon.svg" width="24" height="24" alt=" (PDF)"></a>
-            <a class="button secondary-btn" href="#projects">See projects</a>
-            <a href="#contact">Contact me</a>
+    <svg width="50" height="50">
+        <line x1="25" y1="50" x2="25" y2="0" stroke="#ffffff37"/>
+        <line x1="0" y1="25" x2="50" y2="25" stroke="#ffffff37"/>
+    </svg>
+    <div class="wrapper">
+        <div class="home-grid">
+            <h4 id="homeTitle1">Automation Engineer</h4>
+            <svg width="300" height="100">
+                <line x1="150" y1="100" x2="150" y2="0" stroke="#ffffff37"/>
+                <line x1="100" y1="50" x2="200" y2="50" stroke="#ffffff37"/>
+            </svg>
+            <h4 id="homeTitle2">Software Developer</h4>
         </div>
-    </div>
-    <div class="roles">
-        <p>Automation Engineer</p>
-        <span aria-hidden="true"></span>
-        <p>Software Developer</p>
+
+            <h1>Adam Hathon</h1>
+
     </div>
 </section>
+
+
+
+
+
+<!--------- ABOUT ---------->
 
 <section class="about" id="about">
-    <h2>About me</h2>
-    <div>
-        <p>I’m an automation and process engineer at Tech-Etch. I’ve worked in electronics manufacturing since 2018, designing circuits, writing embedded firmware and taking robot cells from mechanical design through production validation.</p>
-        <p>When our inspection equipment was discontinued, I built a <a href="#vision">machine vision system</a> that let us bring inspection in-house. I also wrote and taught a machine vision course for our engineers and technicians.</p>
-        <p>Outside work, I write systems software, including a <a href="#microkernel">Raspberry Pi 4 microkernel</a>, a <a href="valkyrie.html">C++ rendering engine</a> and a <a href="procgen.html">procedural planet generator for Godot</a>.</p>
+    <div class="wrapper">
+        <div class="text-box">
+            <h2>
+                <img src="./src/img/icon-rocket.svg" alt="Icon of a rocket">
+                Passion-Fueled Engineer</h2>
+            <div>
+                <div class="img-container">
+                    <img src="./src/img/valkyrie.gif" width="600" height="338" loading="lazy" alt="Animated spacecraft rendered in Valkyrie Engine">
+                </div>
+                <p>
+                    I'm an automation and process engineer and software developer. I work mostly in C, C++, and C#, along with a variety of other languages and frameworks.
+                    <br><br>
+                    I've spent over eight years in electronics manufacturing at Tech-Etch, building robot cells from mechanical design through validation and writing the software behind their electrical test and production data. My work includes designing circuits in CAD, prototyping in SolidWorks, writing firmware for embedded systems, and writing software that talks directly to electrical test equipment.
+                    <br><br>
+                    Outside of work I write low-level software, including a microkernel operating system for the Raspberry Pi 4 and a rendering engine.
+                </p>
+            </div>
+        </div>
     </div>
 </section>
 
+<!--------- CREDENTIALS ---------->
+
 <section class="credentials" id="credentials">
-    <h2>Experience &amp; education</h2>
+    <h2>Credentials / Education</h2>
     <div class="credentials-grid">
         <div class="wrapper">
             <div class="text-box">
                 <h3>Automation / Process Engineer</h3>
-                <div class="details">
+                <h4>
                     <span>Feb 2022 - Present /</span>
                     <span> Tech-Etch</span>
-                </div>
+                </h4>
             </div>
             <div class="text-box">
-                <ul>
-                    <li>Integrated Epson six-axis and SCARA robot cells from mechanical design through production sign-off, including pneumatics and robot programming.</li>
-                    <li>Develop and maintain C, C++ and C# software for automated electrical testing and production data collection.</li>
-                    <li>Led R&amp;D for RFID lot tracking across more than 20 rooms, giving managers a way to spot production bottlenecks.</li>
-                    <li>Write and execute IQ/OQ/PQ validation protocols and contribute to process failure mode and effects analyses (PFMEAs).</li>
-                </ul>
+                <p>
+                    <span class="underline">RESPONSIBILITIES:</span> Integrating <span>Epson 6-axis and SCARA robot cells</span>
+                    from mechanical design through production sign-off, including the pneumatic control enclosures and robot programs.
+                    Writing and maintaining the <span>production software for automated electrical test</span> and production data in C, C++, and C#.
+                    Writing and executing <span>IQ/OQ/PQ validation protocols</span>, contributing to PFMEAs, and leading R&amp;D for a
+                    <span>plant-wide RFID lot tracking system</span> covering more than 20 rooms.
+                    <br><br>
+                    <span class="underline">KEY SUCCESS:</span><span> Designed and built a robot cell </span>
+                    that assembles and tests medical circuits by <span>merging lay-up and electrical test operations,</span>
+                    replacing two manual workstations with one automated cell and doubling capacity for that operation.
+                </p>
             </div>
+        </div>
+        <!-- - -->
+        <svg width="100" height="100">
+            <line x1="0" y1="50" x2="100" y2="50" stroke="#ffffff37"/>
+        </svg>
+        <!-- + -->
+        <div class="flex-container mobile-svg-container">
+            <svg class="mobile-svg" width="100" height="100">
+                <line x1="50" y1="0" x2="50" y2="100" stroke="#ffffff37"/>
+                <line x1="0" y1="50" x2="100" y2="50" stroke="#ffffff37"/>
+            </svg>
         </div>
 
         <div class="wrapper">
             <div class="text-box">
                 <h3>Engineering Technician</h3>
-                <div class="details">
+                <h4>
                     <span>Apr 2018 - Feb 2022 / </span>
                     <span>Tech-Etch</span>
-                </div>
+                </h4>
             </div>
             <div class="text-box">
-                <ul>
-                    <li>Combined electrical test execution and data collection in one application, removing the need for vendor software.</li>
-                    <li>Built reporting tools for customer test data and resolved recurring process problems to improve yield and reduce rework.</li>
-                    <li>Prototyped IoT devices for SCADA, designed parts in SolidWorks and built <a href="#pagers">wireless pagers</a> for production operators.</li>
-                </ul>
+                <p>
+                    <span class="underline">RESPONSIBILITIES:</span> Writing in-house software to interface directly with electrical test
+                    equipment. <span>Finding and fixing root causes</span> of recurring process problems to
+                    <span>raise part yield and cut rework.</span> Building tools to compile and report customer-facing electrical test data.
+                    Prototyping IoT devices for SCADA and designing parts and enclosures in SolidWorks.
+                    <br><br>
+                    <span class="underline">KEY SUCCESS:</span> Designing the Arduino pagers that
+                    <span>greatly improved yield on the manufacturing process.</span>
+                </p>
             </div>
         </div>
     </div>
+
+    <!-- X -->
+    <div class="flex-container">
+        <svg width="100" height="100">
+            <line x1="0" y1="100" x2="100" y2="0" stroke="#ffffff37"/>
+            <line x1="0" y1="0" x2="100" y2="100" stroke="#ffffff37"/>
+        </svg>
+    </div>
+    <!-- + -->
+    <div class="flex-container mobile-svg-container">
+        <svg class="mobile-svg" width="100" height="100">
+            <line x1="50" y1="0" x2="50" y2="100" stroke="#ffffff37"/>
+            <line x1="0" y1="50" x2="100" y2="50" stroke="#ffffff37"/>
+        </svg>
+    </div>
+
     <div class="credentials-grid">
         <div class="wrapper">
             <div class="text-box">
                 <h3>Engineering Science</h3>
-                <div class="details">
+                <h4>
                     <span>Associate of Science /</span>
                     <span> 2017 / </span>
                     <span>Bristol Community College</span>
-                </div>
+                </h4>
             </div>
             <div class="text-box">
                 <p>
-                    Electrical engineering coursework included circuit analysis, digital logic and electronic systems design.
+                    <span class="underline">EDUCATION TAKEAWAY:</span> Electrical engineering coursework: circuit analysis, digital logic, and electronic systems design.
                 </p>
             </div>
+        </div>
+        <!-- - -->
+        <svg width="100" height="100">
+            <line x1="0" y1="50" x2="100" y2="50" stroke="#ffffff37"/>
+        </svg>
+        <!-- + -->
+        <div class="flex-container mobile-svg-container">
+            <svg class="mobile-svg" width="100" height="100">
+                <line x1="50" y1="0" x2="50" y2="100" stroke="#ffffff37"/>
+                <line x1="0" y1="50" x2="100" y2="50" stroke="#ffffff37"/>
+            </svg>
         </div>
         <div class="wrapper">
             <div class="text-box">
                 <h3>Foundational C# with Microsoft</h3>
                 <div>
-                    <div class="details">
+                    <h4>
                         <span>Issued Oct 2023 / </span>
                         <span>freeCodeCamp / </span>
-                        <span><a href="https://freecodecamp.org/certification/AdamHathon/foundational-c-sharp-with-microsoft" rel="noopener" target="_blank">Show credential</a></span>
-                    </div>
+                        <span><a href="https://freecodecamp.org/certification/AdamHathon/foundational-c-sharp-with-microsoft" target="_blank" rel="noopener">Show credential</a></span>
+                    </h4>
+
                 </div>
             </div>
         </div>
     </div>
+
+    <!-- X -->
+     <div class="flex-container">
+         <svg width="100" height="100">
+             <line x1="0" y1="100" x2="100" y2="0" stroke="#ffffff37"/>
+             <line x1="0" y1="0" x2="100" y2="100" stroke="#ffffff37"/>
+         </svg>
+     </div>
+     <!-- + -->
+     <div class="flex-container mobile-svg-container">
+        <svg class="mobile-svg" width="100" height="100">
+            <line x1="50" y1="0" x2="50" y2="100" stroke="#ffffff37"/>
+            <line x1="0" y1="50" x2="100" y2="50" stroke="#ffffff37"/>
+        </svg>
+    </div>
+
     <div class="credentials-grid">
         <div class="wrapper">
             <div class="text-box">
                 <h3>IPC J-STD-001 Certification</h3>
                 <div>
-                    <div class="details">
+                    <h4>
                         <span>Issued May 2018 / </span>
                         <span>Tech-Etch / </span>
-                        <span>Credential ID J001-T1808319349</span>
-                    </div>
+                        <span>Credential ID: J001-T1808319349</span>
+                    </h4>
+
                 </div>
             </div>
+        </div>
+        <!-- - -->
+        <svg width="100" height="100">
+            <line x1="0" y1="50" x2="100" y2="50" stroke="#ffffff37"/>
+        </svg>
+        <!-- + -->
+        <div class="flex-container mobile-svg-container">
+            <svg class="mobile-svg" width="100" height="100">
+                <line x1="50" y1="0" x2="50" y2="100" stroke="#ffffff37"/>
+                <line x1="0" y1="50" x2="100" y2="50" stroke="#ffffff37"/>
+            </svg>
         </div>
         <div class="wrapper">
             <div class="text-box">
                 <h3>CSWA - SolidWorks</h3>
                 <div>
-                    <div class="details">
+                    <h4>
                         <span>Issued Dec 2016 / </span>
                         <span>Dassault Systèmes / </span>
-                        <span>Credential ID C-W4PJ7L4YDW</span>
-                    </div>
+                        <span>Credential ID: C-W4PJ7L4YDW</span>
+                    </h4>
+
                 </div>
             </div>
         </div>
     </div>
 </section>
 
+<!--------- SKILLS ---------->
+
 <section class="skills" id="skills">
     <h2>Skills</h2>
-    <ul class="specialties">
-        <li><strong>Automation</strong>Epson six-axis and SCARA robots, pneumatics, RFID, SCADA</li>
-        <li><strong>Vision and test</strong>OpenCV, GigE Vision, data acquisition, IQ/OQ/PQ</li>
-        <li><strong>Embedded software</strong>ARM assembly, device drivers, JTAG, UART, SPI, I²C</li>
-    </ul>
     <div class="wrapper">
         <div class="grid">
             <div class="flex-container">
-                <i aria-hidden="true" class="devicon-c-plain"></i>
+                <i class="devicon-c-plain"></i>
                 <p>C</p>
             </div>
             <div class="flex-container">
-                <i aria-hidden="true" class="devicon-cplusplus-plain"></i>
+                <i class="devicon-cplusplus-plain"></i>
                 <p>C++</p>
             </div>
             <div class="flex-container">
-                <i aria-hidden="true" class="devicon-csharp-plain"></i>
+                <i class="devicon-csharp-plain"></i>
                 <p>C#</p>
             </div>
             <div class="flex-container">
-                <i aria-hidden="true" class="devicon-dot-net-plain-wordmark"></i>
+                <i class="devicon-dot-net-plain-wordmark"></i>
                 <p>.NET</p>
             </div>
             <div class="flex-container">
-                <i aria-hidden="true" class="devicon-java-plain"></i>
+                <i class="devicon-java-plain"></i>
                 <p>Java</p>
             </div>
             <div class="flex-container">
-                <i aria-hidden="true" class="devicon-javascript-plain"></i>
+                <i class="devicon-javascript-plain"></i>
                 <p>JavaScript</p>
             </div>
             <div class="flex-container">
-                <i aria-hidden="true" class="devicon-php-plain"></i>
+                <i class="devicon-php-plain"></i>
                 <p>PHP</p>
             </div>
             <div class="flex-container">
-                <i aria-hidden="true" class="devicon-python-plain"></i>
+                <i class="devicon-python-plain"></i>
                 <p>Python</p>
             </div>
             <div class="flex-container">
-                <img src="src/img/ghidra-logo.svg" alt="" loading="lazy">
+                <img src="src/img/ghidra-logo.svg" alt="Ghidra logo">
                 <p>Ghidra</p>
             </div>
             <div class="flex-container">
-                <img src="src/img/ida-logo.svg" alt="" loading="lazy">
+                <img src="src/img/ida-logo.svg" alt="IDA logo">
                 <p>IDA</p>
             </div>
             <div class="flex-container">
-                <img src="src/img/autocad-logo.svg" alt="" loading="lazy">
+                <img src="src/img/autocad-logo.svg" alt="AutoCAD logo">
                 <p>AutoCAD</p>
             </div>
             <div class="flex-container">
-                <img src="src/img/solidworks-logo.svg" alt="" loading="lazy">
+                <img src="src/img/solidworks-logo.svg" alt="SolidWorks logo">
                 <p>SolidWorks</p>
             </div>
             <div class="flex-container">
-                <i aria-hidden="true" class="devicon-unity-original"></i>
+                <i class="devicon-unity-original"></i>
                 <p>Unity</p>
             </div>
             <div class="flex-container">
-                <i aria-hidden="true" class="devicon-godot-plain"></i>
+                <i class="devicon-godot-plain"></i>
                 <p>Godot</p>
             </div>
             <div class="flex-container">
-                <i aria-hidden="true" class="devicon-blender-original"></i>
+                <i class="devicon-blender-original"></i>
                 <p>Blender</p>
             </div>
             <div class="flex-container">
-                <i aria-hidden="true" class="devicon-photoshop-plain"></i>
+                <i class="devicon-photoshop-plain"></i>
                 <p>Photoshop</p>
             </div>
         </div>
     </div>
 </section>
 
+<!-------- PROJECTS -------->
+
 <section class="projects" id="projects">
-    <div class="project-grid">
+    <div class="wrapper flex-container">
         <h2>Projects</h2>
-        <article id="valkyrie">
-            <picture>
-                <source media="(prefers-reduced-motion: no-preference)" srcset="src/img/valkyrie.gif" width="600" height="338">
-                <img src="src/img/valkyrie-img.png" width="1280" height="752" alt="Spacecraft rendered by Valkyrie Engine" loading="lazy">
-            </picture>
-            <ul class="tags">
-                <li>C++</li>
-                <li>OpenGL</li>
-                <li>OpenGL Shading Language (GLSL)</li>
-                <li>Wren</li>
-                <li>Rendering engine</li>
-            </ul>
-            <h3>Valkyrie Engine</h3>
-            <p>I built a forward rendering pipeline with physically based shading and a scene graph that loads models, lights and cameras.</p>
-            <p>FlatBuffers stores the initial scene. Wren bindings let scripts add and move objects at runtime without recompiling the engine.</p>
-            <a class="button secondary-btn" href="valkyrie.html">Explore Valkyrie Engine <span aria-hidden="true">↗</span></a>
-        </article>
-        <article id="libprocgen">
-            <img src="src/img/libprocgen_editor.png" width="1834" height="1085" alt="libprocgen sample scene in the Godot editor" loading="lazy">
-            <ul class="tags">
-                <li>C++</li>
-                <li>Godot 4</li>
-                <li>GDExtension</li>
-                <li>Multithreading</li>
-                <li>Procedural generation</li>
-                <li>Physics simulation</li>
-            </ul>
-            <h3>libprocgen</h3>
-            <p>I built a procedural generation framework for Godot 4. Players can travel from orbit to a planet’s surface as a spherical quadtree streams increasingly detailed terrain.</p>
-            <p>Worker threads build and cache terrain patches. Regression tests check that parallel erosion and biome generation produce repeatable worlds from one seed.</p>
-            <a class="button secondary-btn" href="procgen.html">Explore procedural planets <span aria-hidden="true">↗</span></a>
-        </article>
-        <article id="medbot">
-            <img src="src/img/medbot-icon.svg" class="symbolic-icon" alt="" loading="lazy">
-            <ul class="tags">
-                <li>Robotics</li>
-                <li>Pneumatics</li>
-                <li>Machine vision</li>
-                <li>SolidWorks</li>
-                <li>3D printing</li>
-            </ul>
-            <h3>Medbot robot cell</h3>
-            <p>I combined lay-up and electrical testing for implantable medical circuits in one robot cell. It replaced two manual workstations and doubled capacity for that operation.</p>
-            <p>I designed the pneumatic and I/O enclosure, programmed the robot to locate parts with machine vision and 3D-printed fixtures and prototype wrists.</p>
-        </article>
-        <article id="pagers">
-            <img src="src/img/pagers-icon.svg" class="symbolic-icon" alt="" loading="lazy">
-            <ul class="tags">
-                <li>Embedded firmware</li>
-                <li>PCB design</li>
-                <li>AutoCAD</li>
-                <li>SolidWorks</li>
-                <li>Arduino</li>
-            </ul>
-            <h3>Arduino pagers</h3>
-            <p>I built wireless pagers to alert production operators to process events. The system improved manufacturing yield and let a transmitter reach a specific operator.</p>
-            <p>I designed the circuit around a Feather M0, laid out the board in AutoCAD, wrote the firmware and RF protocol, and modeled the enclosure in SolidWorks.</p>
-        </article>
-        <article id="vision">
-            <img src="src/img/vision-icon.svg" class="symbolic-icon" alt="" loading="lazy">
-            <ul class="tags">
-                <li>C++</li>
-                <li>OpenCV</li>
-                <li>GigE Vision</li>
-                <li>GLFW</li>
-                <li>Linux</li>
-            </ul>
-            <h3>Machine vision inspection</h3>
-            <p>When our metrology hardware was discontinued, I built a Linux tool that replaced manual gauge measurements and ended outsourced inspection. Commercial alternatives cost up to ten times as much.</p>
-            <p>Operators measure distances on a live camera feed and save annotated images and measurements. I wrote a C++ renderer to keep overlays responsive on low-spec hardware.</p>
-        </article>
-        <article id="microkernel">
-            <img src="src/img/kernel-logo.svg" class="symbolic-icon" alt="" loading="lazy">
-            <ul class="tags">
-                <li>C</li>
-                <li>C++</li>
-                <li>ARM assembly</li>
-                <li>Device drivers</li>
-                <li>Raspberry Pi 4</li>
-            </ul>
-            <h3>Microkernel OS</h3>
-            <p>My microkernel boots to a graphical desktop with USB input on Raspberry Pi 4 hardware and in QEMU. I wrote the boot code, secure monitor, kernel, drivers and C library.</p>
-            <p>The kernel isolates processes with the MMU and supports message passing and shared memory. File system, input and graphics services run in user space on drivers for PCIe, xHCI USB, eMMC/SD and the framebuffer.</p>
-            <a class="button secondary-btn" href="https://github.com/AHathon/kern">View microkernel on GitHub <span aria-hidden="true">↗</span></a>
-        </article>
+        <div class="flex-container project-with-link" id="valkyrie">
+            <div class="img-container">
+                <img src="./src/img/valkyrie.gif" width="600" height="338" loading="lazy" alt="Animated spacecraft rendered in Valkyrie Engine">
+            </div>
+            <div class="text-box">
+                <h4 class="tags">
+                    <span>C++</span>
+                    <span>OpenGL</span>
+                    <span>OpenGL Shading Language (GLSL)</span>
+                    <span>Wren</span>
+                    <span>Rendering Engine</span>
+                </h4>
+                <h3>Valkyrie<br>Engine</h3>
+            </div>
+            <p>
+                A WIP engine written in C++ and GLFW3 + glad.
+                It has a forward-rendered PBR pipeline with model loading support.
+                <br><br>
+                It has a scene graph implementation that can load scene objects from flatbuffers or via the Wren scripting language.
+                Wren bindings allow for object movement.
+            </p>
+            <a class="button secondary-btn" href="valkyrie.html" target="_blank" rel="noopener">
+                See more<span class="sr-only"> about Valkyrie Engine</span>
+                <img src="src/img/icon-open.svg" alt="">
+            </a>
+        </div>
+
+        <div class="flex-container project-with-link" id="libprocgen">
+            <div class="img-container">
+                <img src="./src/img/libprocgen_editor.png" width="1834" height="1085" loading="lazy" alt="libprocgen sample scene in the Godot editor">
+            </div>
+            <div class="text-box">
+                <h4 class="tags">
+                    <span>C++</span>
+                    <span>Godot</span>
+                    <span>GDExtension</span>
+                    <span>Godot Shading Language</span>
+                    <span>Multithreading</span>
+                    <span>Procedural Generation</span>
+                    <span>Physics Simulation</span>
+                </h4>
+                <h3>Procedural<br>Worlds</h3>
+            </div>
+            <p>
+                libprocgen is a C++ framework for Godot 4 that generates whole planets you can fly to and walk on:
+                terrain, climate, rivers and seas, forests, sky and weather, all in orbit under N-body gravity.
+                <br><br>
+                Terrain streams through a spherical quadtree LOD with crack-free seams, built on worker threads into a
+                cache so revisits are free. Hydraulic erosion bakes on every core yet gives the same result on any machine,
+                and the whole world comes from one master seed, verified by bit-exact regression tests. Rendering includes
+                atmospheric scattering, volumetric clouds, and ray-traced imposters for distant planets.
+            </p>
+            <a class="button secondary-btn" href="procgen.html" target="_blank" rel="noopener">
+                See more<span class="sr-only"> about libprocgen</span>
+                <img src="src/img/icon-open.svg" alt="">
+            </a>
+        </div>
+
+        <div class="flex-container even" id="medbot">
+            <div class="img-container">
+                <img class="symbolic-icon" loading="lazy" src="./src/img/medbot-icon.svg" alt="">
+            </div>
+            <div class="text-box">
+                <h4 class="tags">
+                    <span>Pneumatics</span>
+                    <span>Robotics</span>
+                    <span>Machine Vision</span>
+                    <span>SolidWorks</span>
+                    <span>3D Printing</span>
+                </h4>
+                <h3>Medbot
+                    <!-- <img src="src/img/icon-open.svg" alt=""> -->
+                </h3>
+            </div>
+            <p>
+                I've designed a control box for a robot cell that contained the pneumatics and I/O needed to automate the
+                production of medical implantable circuits. The cell merges lay-up and electrical test, replacing two manual workstations and doubling capacity for that operation.
+                <br><br>
+                I've also written the program for the robot that executes the motions of the process, using vision to find parts and merge them.
+                Additionally, I've designed and 3D-printed various tools, fixtures and prototype wrists used in the process.
+            </p>
+        </div>
+
+        <div class="flex-container" id="pagers">
+            <div class="img-container">
+                <img class="symbolic-icon" loading="lazy" src="./src/img/pagers-icon.svg" alt="">
+            </div>
+            <div class="text-box">
+                <h4 class="tags">
+                    <span>C++</span>
+                    <span>Arduino</span>
+                    <span>Microelectronics</span>
+                    <span>Printed Circuit Board (PCB) Design</span>
+                    <span>AutoCAD</span>
+                    <span>SolidWorks</span>
+                    <span>3D Printing</span>
+                </h4>
+                <h3>Arduino<br>Pagers
+                    <!-- <img src="src/img/icon-open.svg" alt=""> -->
+                </h3>
+            </div>
+            <p>
+                A paging system I have designed from the ground up to notify the user of
+                specific events. I’ve designed the circuit around an arduino feather m0
+                micro-controller to be able to activate a vibration motor and turn on an LED.
+                <br><br>
+                I’ve designed the board layout in AutoCAD and the pager enclosure in
+                SolidWorks. I’ve written the arduino program using a custom protocol that
+                would allow for transmitters to single out certain pagers if need be.
+                The pagers went into use on the production floor and greatly improved manufacturing yield.
+            </p>
+        </div>
+
+        <div class="flex-container even" id="vision">
+            <div class="img-container">
+                <img class="symbolic-icon" loading="lazy" src="./src/img/vision-icon.svg" alt="">
+            </div>
+            <div class="text-box">
+                <h4 class="tags">
+                    <span>C++</span>
+                    <span>OpenCV</span>
+                    <span>GLFW</span>
+                    <span>GigE Vision</span>
+                    <span>Linux</span>
+                    <span>Machine Vision</span>
+                </h4>
+                <h3>Vision<br>system
+                    <!-- <img src="src/img/icon-open.svg" alt=""> -->
+                </h3>
+            </div>
+            <p>
+                A measurement tool written in C++ with OpenCV and GLFW that takes a live feed from any
+                GigE Vision camera and lets the user take point-to-point measurements and save screenshots
+                and measurement data. It runs in production on Linux in place of manual gauge measurements.
+                <br><br>
+                I wrote a custom rendering engine so the real-time overlays run on low-spec hardware. It
+                replaced discontinued metrology hardware in a hazardous area where commercial systems were
+                impractical and cost up to 10x as much, and it ended the need for outsourced inspection.
+            </p>
+        </div>
+
+
+        <div class="flex-container project-with-link" id="microkernel">
+            <div class="img-container">
+                <img class="symbolic-icon" loading="lazy" src="./src/img/kernel-logo.svg" alt="">
+            </div>
+            <div class="text-box">
+                <h4 class="tags">
+                    <span>C</span>
+                    <span>C++</span>
+                    <span>ARM Assembly</span>
+                    <span>Raspberry Pi 4</span>
+                    <span>OS dev</span>
+                    <span>Device Drivers</span>
+                </h4>
+                <h3>Microkernel<br>OS</h3>
+            </div>
+            <p>
+                A microkernel operating system for the Raspberry Pi 4, with its own boot code, EL3 secure monitor,
+                kernel, drivers, and C library. It runs on Pi 4 hardware and in QEMU, and boots to a graphical desktop
+                with USB keyboard and mouse. Still in active development.
+                <br><br>
+                The kernel is C and ARM assembly: higher-half mapping, MMU-isolated user processes, page and slab
+                allocators, a timer-driven scheduler, and synchronous port-based IPC with shared memory. The file system,
+                input, and graphics run as separate user-space services in C++, on drivers I wrote for PCIe, xHCI USB,
+                eMMC/SD storage, and the framebuffer. The desktop shell (windows, taskbar, start menu, file browser) is
+                drawn by a custom software rasterizer, with Dear ImGui for widgets and FatFs for the file system.
+            </p>
+            <a class="button secondary-btn" href="https://github.com/AHathon/kern" target="_blank" rel="noopener">
+                See more<span class="sr-only"> about the microkernel on GitHub</span>
+                <img src="src/img/icon-open.svg" alt="">
+            </a>
+        </div>
     </div>
 </section>
+
+
+<!------------ CONTACT ------------->
 
 <section class="contact" id="contact">
     <h2>Contact</h2>
     <div class="wrapper">
-        <div class="contact-info">
-            <img src="src/img/adam-photo-transparent.png" width="400" height="600" alt="Adam Hathon" loading="lazy">
-            <div>
-                <h3>Work with me</h3>
-                <p>Have a role in automation, machine vision or embedded software? Send me a note about your team and what you’re building.</p>
-                <a href="mailto:a_hathon@yahoo.com">a_hathon@yahoo.com</a>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/adam-hathon/">LinkedIn</a>
-                    <a href="https://github.com/AHathon">GitHub</a>
-                    <a href="https://www.codementor.io/@a_hathon">Codementor</a>
+        <div class="flex-container">
+            <div class="flex-container">
+                <div class="img-container">
+                    <img src="./src/img/adam-photo-transparent.png" loading="lazy" alt="Adam Hathon">
                 </div>
-                <a class="button" href="src/Adam_Hathon_-_Resume.pdf" download>
-                    Download résumé <img src="src/img/pdf-icon.svg" width="24" height="24" alt=" (PDF)">
-                </a>
+                <div class="contact-col">
+                    <p>
+                        I am eager to join your team and contribute my diverse expertise, tenacity and passion.
+                        <br><br>
+                        Find me at:
+                    </p>
+                    <div class="flex-container">
+                        <a class="button secondary-btn" href="mailto:a_hathon@yahoo.com">a_hathon@yahoo.com</a>
+                        <a class="button secondary-btn" href="https://www.linkedin.com/in/adam-hathon/" target="_blank" rel="noopener">LinkedIn</a>
+                        <a class="button secondary-btn" href="https://github.com/ahathon" target="_blank" rel="noopener">Github</a>
+                        <a class="button secondary-btn" href="https://www.codementor.io/@a_hathon" target="_blank" rel="noopener">Codementor</a>
+                    </div>
+                    <a class="button" href="./src/Adam_Hathon_-_Resume.pdf" download target="_blank" rel="noopener">
+                        DOWNLOAD RESUME
+                        <img src="./src/img/pdf-icon.svg" alt="">
+                    </a>
+                </div>
+            </div>
+            <div class="contact-form-container contact-col">
+                <h4>Let's connect</h4>
+                <div class="contact-form">
+                    <form action="https://formspree.io/f/moqzpnyq" method="POST">
+                        <div class="flex form-flex">
+                            <div class="form-col">
+                                <input type="text" name="name" placeholder="Name" aria-label="Name" required>
+                                <input type="email" name="email" placeholder="Email" aria-label="Email" required>
+                            </div>
+                            <div class="form-col">
+                                <textarea name="message" placeholder="Message" aria-label="Message" required></textarea>
+                                <button type="submit" class="hero-btn">SEND MESSAGE</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
-        <form action="https://formspree.io/f/moqzpnyq" method="POST">
-            <label for="name">Name</label>
-            <input id="name" type="text" name="name" autocomplete="name" required>
-            <label for="email">Email</label>
-            <input id="email" type="email" name="email" autocomplete="email" required>
-            <label for="message">Message</label>
-            <textarea id="message" name="message" required></textarea>
-            <button type="submit">Send message</button>
-        </form>
     </div>
 </section>
 </main>

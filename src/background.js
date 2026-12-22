@@ -1,6 +1,8 @@
 (() => {
     const background = document.querySelector('.morph-background');
     const canvas = background.querySelector('canvas');
+    const home = document.getElementById('homeTitle');
+    const about = document.getElementById('about');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let faded = false;
     let draw;
@@ -60,7 +62,8 @@
         const y = Math.random() * 32;
 
         return seconds => {
-            const t = seconds * 0.45;
+            // Match the original 0.005 step per frame at 60 Hz.
+            const t = seconds * 0.3;
             gl.viewport(0, 0, canvas.width, canvas.height);
             gl.uniform2f(size, canvas.width, canvas.height);
             gl.uniform2f(position, t, t);
@@ -94,10 +97,16 @@
     }
 
     function fadeOnScroll() {
-        // Dim the backdrop as the text sections enter, then stop rendering once invisible.
         const offset = Math.max(0, window.scrollY);
-        const opacity = Math.max(0, 1 - offset / 4000) / (1 + offset / 320);
+        const opacity = Math.max(0, 1 - offset / 4000);
         if (faded && !opacity) return;
+
+        // On short screens let the whole intro scroll into view before fading it.
+        const scroll = Math.max(0, offset - Math.max(0, home.offsetHeight - window.innerHeight));
+        home.style.setProperty('--scroll-opacity', Math.max(0, 1 - scroll / 300));
+        home.classList.toggle('faded', scroll >= 300);
+        const reveal = (scroll - window.innerHeight / 3) / 50;
+        about.style.setProperty('--scroll-opacity', Math.min(1, Math.max(0, reveal)));
         background.style.opacity = opacity;
         if (faded !== (opacity === 0)) {
             faded = opacity === 0;
@@ -136,7 +145,10 @@
     reducedMotion.addEventListener('change', updatePlayback);
     document.addEventListener('visibilitychange', updatePlayback);
     window.addEventListener('scroll', fadeOnScroll, { passive: true });
-    window.addEventListener('resize', resize);
+    window.addEventListener('resize', () => {
+        resize();
+        fadeOnScroll();
+    });
     fadeOnScroll();
     initialize();
 })();
