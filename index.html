@@ -52,7 +52,7 @@
     <link rel="stylesheet" href="src/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;family=Oswald:wght@300;400;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;family=Oswald:wght@200;300;400;700&amp;display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
     <script src="src/menu.js" defer></script>
 </head>
@@ -275,13 +275,42 @@
 </section>
 
 <section class="projects" id="projects">
-    <h2>Engineering projects</h2>
     <div class="project-grid">
+        <h2>Projects</h2>
+        <article id="valkyrie">
+            <picture>
+                <source media="(prefers-reduced-motion: no-preference)" srcset="src/img/valkyrie.gif" width="600" height="338">
+                <img src="src/img/valkyrie-img.png" width="1280" height="752" alt="Spacecraft rendered by Valkyrie Engine" loading="lazy">
+            </picture>
+            <ul class="tags">
+                <li>C++</li>
+                <li>OpenGL</li>
+                <li>OpenGL Shading Language (GLSL)</li>
+                <li>Wren</li>
+                <li>Rendering engine</li>
+            </ul>
+            <h3>Valkyrie Engine</h3>
+            <p>I built a forward rendering pipeline with physically based shading and a scene graph that loads models, lights and cameras.</p>
+            <p>FlatBuffers stores the initial scene. Wren bindings let scripts add and move objects at runtime without recompiling the engine.</p>
+            <a class="button secondary-btn" href="valkyrie.html">Explore Valkyrie Engine <span aria-hidden="true">↗</span></a>
+        </article>
+        <article id="libprocgen">
+            <img src="src/img/libprocgen_editor.png" width="1834" height="1085" alt="libprocgen sample scene in the Godot editor" loading="lazy">
+            <ul class="tags">
+                <li>C++</li>
+                <li>Godot 4</li>
+                <li>GDExtension</li>
+                <li>Multithreading</li>
+                <li>Procedural generation</li>
+                <li>Physics simulation</li>
+            </ul>
+            <h3>libprocgen</h3>
+            <p>I built a procedural generation framework for Godot 4. Players can travel from orbit to a planet’s surface as a spherical quadtree streams increasingly detailed terrain.</p>
+            <p>Worker threads build and cache terrain patches. Regression tests check that parallel erosion and biome generation produce repeatable worlds from one seed.</p>
+            <a class="button secondary-btn" href="procgen.html">Explore procedural planets <span aria-hidden="true">↗</span></a>
+        </article>
         <article id="medbot">
             <img src="src/img/medbot-icon.svg" class="symbolic-icon" alt="" loading="lazy">
-            <h3>Medbot robot cell</h3>
-            <p>I combined lay-up and electrical testing for implantable medical circuits in one robot cell. It replaced two manual workstations and doubled capacity for that operation.</p>
-            <p>I designed the pneumatic and I/O enclosure, programmed the robot to locate parts with machine vision and 3D-printed fixtures and prototype wrists.</p>
             <ul class="tags">
                 <li>Robotics</li>
                 <li>Pneumatics</li>
@@ -289,25 +318,12 @@
                 <li>SolidWorks</li>
                 <li>3D printing</li>
             </ul>
-        </article>
-        <article id="vision">
-            <img src="src/img/vision-icon.svg" class="symbolic-icon" alt="" loading="lazy">
-            <h3>Machine vision inspection</h3>
-            <p>When our metrology hardware was discontinued, I built a Linux tool that replaced manual gauge measurements and ended outsourced inspection. Commercial alternatives cost up to ten times as much.</p>
-            <p>Operators measure distances on a live camera feed and save annotated images and measurements. I wrote a C++ renderer to keep overlays responsive on low-spec hardware.</p>
-            <ul class="tags">
-                <li>C++</li>
-                <li>OpenCV</li>
-                <li>GigE Vision</li>
-                <li>GLFW</li>
-                <li>Linux</li>
-            </ul>
+            <h3>Medbot robot cell</h3>
+            <p>I combined lay-up and electrical testing for implantable medical circuits in one robot cell. It replaced two manual workstations and doubled capacity for that operation.</p>
+            <p>I designed the pneumatic and I/O enclosure, programmed the robot to locate parts with machine vision and 3D-printed fixtures and prototype wrists.</p>
         </article>
         <article id="pagers">
             <img src="src/img/pagers-icon.svg" class="symbolic-icon" alt="" loading="lazy">
-            <h3>Arduino pagers</h3>
-            <p>I built wireless pagers to alert production operators to process events. The system improved manufacturing yield and let a transmitter reach a specific operator.</p>
-            <p>I designed the circuit around a Feather M0, laid out the board in AutoCAD, wrote the firmware and RF protocol, and modeled the enclosure in SolidWorks.</p>
             <ul class="tags">
                 <li>Embedded firmware</li>
                 <li>PCB design</li>
@@ -315,12 +331,25 @@
                 <li>SolidWorks</li>
                 <li>Arduino</li>
             </ul>
+            <h3>Arduino pagers</h3>
+            <p>I built wireless pagers to alert production operators to process events. The system improved manufacturing yield and let a transmitter reach a specific operator.</p>
+            <p>I designed the circuit around a Feather M0, laid out the board in AutoCAD, wrote the firmware and RF protocol, and modeled the enclosure in SolidWorks.</p>
+        </article>
+        <article id="vision">
+            <img src="src/img/vision-icon.svg" class="symbolic-icon" alt="" loading="lazy">
+            <ul class="tags">
+                <li>C++</li>
+                <li>OpenCV</li>
+                <li>GigE Vision</li>
+                <li>GLFW</li>
+                <li>Linux</li>
+            </ul>
+            <h3>Machine vision inspection</h3>
+            <p>When our metrology hardware was discontinued, I built a Linux tool that replaced manual gauge measurements and ended outsourced inspection. Commercial alternatives cost up to ten times as much.</p>
+            <p>Operators measure distances on a live camera feed and save annotated images and measurements. I wrote a C++ renderer to keep overlays responsive on low-spec hardware.</p>
         </article>
         <article id="microkernel">
             <img src="src/img/kernel-logo.svg" class="symbolic-icon" alt="" loading="lazy">
-            <h3>Microkernel OS</h3>
-            <p>My microkernel boots to a graphical desktop with USB input on Raspberry Pi 4 hardware and in QEMU. I wrote the boot code, secure monitor, kernel, drivers and C library.</p>
-            <p>The kernel isolates processes with the MMU and supports message passing and shared memory. File system, input and graphics services run in user space on drivers for PCIe, xHCI USB, eMMC/SD and the framebuffer.</p>
             <ul class="tags">
                 <li>C</li>
                 <li>C++</li>
@@ -328,34 +357,10 @@
                 <li>Device drivers</li>
                 <li>Raspberry Pi 4</li>
             </ul>
+            <h3>Microkernel OS</h3>
+            <p>My microkernel boots to a graphical desktop with USB input on Raspberry Pi 4 hardware and in QEMU. I wrote the boot code, secure monitor, kernel, drivers and C library.</p>
+            <p>The kernel isolates processes with the MMU and supports message passing and shared memory. File system, input and graphics services run in user space on drivers for PCIe, xHCI USB, eMMC/SD and the framebuffer.</p>
             <a class="button secondary-btn" href="https://github.com/AHathon/kern">View microkernel on GitHub <span aria-hidden="true">↗</span></a>
-        </article>
-        <article id="libprocgen">
-            <img src="src/img/libprocgen_editor.png" width="1834" height="1085" alt="libprocgen sample scene in the Godot editor" loading="lazy">
-            <h3>libprocgen</h3>
-            <p>I built a procedural generation framework for Godot 4. Players can travel from orbit to a planet’s surface as a spherical quadtree streams increasingly detailed terrain.</p>
-            <p>Worker threads build and cache terrain patches. Regression tests check that parallel erosion and biome generation produce repeatable worlds from one seed.</p>
-            <ul class="tags">
-                <li>C++</li>
-                <li>Godot 4</li>
-                <li>GDExtension</li>
-                <li>Multithreading</li>
-            </ul>
-            <a class="button secondary-btn" href="procgen.html">Explore procedural planets <span aria-hidden="true">↗</span></a>
-        </article>
-        <article id="valkyrie">
-            <img src="src/img/valkyrie-img.png" width="1280" height="752" alt="Spacecraft rendered by Valkyrie Engine" loading="lazy">
-            <h3>Valkyrie Engine</h3>
-            <p>I built a forward rendering pipeline with physically based shading and a scene graph that loads models, lights and cameras.</p>
-            <p>FlatBuffers stores the initial scene. Wren bindings let scripts add and move objects at runtime without recompiling the engine.</p>
-            <ul class="tags">
-                <li>C++</li>
-                <li>OpenGL</li>
-                <li>GLSL</li>
-                <li>Wren</li>
-                <li>FlatBuffers</li>
-            </ul>
-            <a class="button secondary-btn" href="valkyrie.html">Explore Valkyrie Engine <span aria-hidden="true">↗</span></a>
         </article>
     </div>
 </section>

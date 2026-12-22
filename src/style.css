@@ -62,7 +62,7 @@ button, .button {
     transform: translateY(-150%);
 }
 .skip-link:focus { transform: none; }
-.main-nav { background: #10141b; z-index: 2; }
+.main-nav { z-index: 2; }
 .main-nav ul { display: flex; }
 .main-nav li { flex: 1; }
 .main-nav a {
@@ -98,6 +98,7 @@ button, .button {
     }
 }
 @media (max-width: 799px), (max-height: 599px) {
+    .main-nav { background: #10141b; }
     .menu-toggle:not([hidden]) {
         display: block;
         position: fixed;
@@ -249,12 +250,34 @@ section + section { border-top: 1px solid var(--rule); }
 }
 
 /* Experience and skills */
-.credentials-grid, .project-grid, .specialties, .project-main, .contact .wrapper {
+.specialties, .project-main, .contact .wrapper {
     display: grid;
     gap: 1.5rem;
 }
-.credentials-grid + .credentials-grid { margin-top: 1.5rem; }
-.credentials .wrapper, .project-grid article, .skills .wrapper {
+.credentials-grid {
+    --connector: clamp(3rem, 5vw, 6.25rem);
+    display: grid;
+    position: relative;
+}
+.credentials-grid + .credentials-grid { margin-top: var(--connector); }
+
+/* Connect stacked cards with a plus. On wide screens the diagonals meet the four corners. */
+.credentials-grid::before,
+.credentials-grid + .credentials-grid::after {
+    content: "";
+    place-self: center;
+    width: var(--connector);
+    height: var(--connector);
+    background:
+        linear-gradient(var(--rule) 0 0) center / 100% 1px no-repeat,
+        linear-gradient(var(--rule) 0 0) center / 1px 100% no-repeat;
+}
+.credentials-grid::before { grid-row: 2; }
+.credentials-grid + .credentials-grid::after {
+    position: absolute;
+    bottom: 100%;
+}
+.credentials .wrapper, .skills .wrapper {
     padding: clamp(1.25rem, 2.4vw, 2.5rem);
     border: 1px solid var(--rule);
 }
@@ -278,7 +301,16 @@ section + section { border-top: 1px solid var(--rule); }
     .skills .grid { grid-template-columns: repeat(4, 1fr); }
 }
 @media (min-width: 850px) {
-    .credentials-grid, .project-grid, .project-main, .contact .wrapper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .credentials-grid { grid-template-columns: 1fr var(--connector) 1fr; }
+    .credentials-grid::before {
+        grid-area: 1 / 2;
+        height: 1px;
+        background: var(--rule);
+    }
+    .credentials-grid + .credentials-grid::after {
+        transform: rotate(45deg) scale(1.414214);
+    }
+    .project-main, .contact .wrapper { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .specialties { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 1160px) {
@@ -286,18 +318,72 @@ section + section { border-top: 1px solid var(--rule); }
 }
 
 /* Projects */
+.projects {
+    max-width: none;
+    padding-inline: max(1.25rem, 2.72vw);
+}
+.project-grid {
+    display: grid;
+    gap: clamp(1.25rem, 2.72vw, 3rem);
+}
+.project-grid h2 {
+    margin: 0;
+    font-size: clamp(2.625rem, 8vw, 6.675rem);
+    font-weight: 200;
+    line-height: 1;
+}
 .project-grid article {
+    position: relative;
     display: flex;
     flex-direction: column;
+    padding: clamp(1.2rem, 3vw, 1.5rem);
+    border: 1px solid var(--rule);
     scroll-margin-top: 1rem;
 }
 .project-grid article:target { border-color: var(--accent); }
-.project-grid article > img { height: clamp(8rem, 13vw, 14rem); object-fit: contain; }
-.project-grid .symbolic-icon { align-self: center; width: auto; }
-.project-grid h3 { color: var(--accent); margin: 1.5rem 0 1rem; }
-.tags { display: flex; flex-wrap: wrap; gap: .45rem; padding-top: 1.5rem; margin-top: auto; }
-.tags li { background: #ffffff0a; padding: .3rem .65rem; border: 1px solid var(--rule); font-size: .85rem; }
-.project-grid .button { margin-top: 1.25rem; align-self: start; }
+.project-grid img { width: 100%; }
+.project-grid .symbolic-icon {
+    align-self: end;
+    width: auto;
+    height: clamp(8.5rem, 11.52vw, 16rem);
+}
+.project-grid h3 {
+    width: min-content;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    font: 400 clamp(1.4rem, 3vw, 2.55rem)/1 'Montserrat', sans-serif;
+    color: #00ff00;
+    padding-bottom: .6rem;
+    border-bottom: 1px solid #00ff006e;
+    margin-bottom: 2rem;
+}
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.5rem 0; }
+.tags li {
+    background: #35393d6f;
+    padding: .5rem .85rem;
+    border: 1px solid var(--rule);
+    font: 300 clamp(1rem, 1.8vw, 1.5rem)/1.25 var(--display);
+}
+.project-grid .button {
+    margin-top: 1.5rem;
+    background: #35393d6f;
+    border-color: transparent;
+    color: #00ff00;
+}
+/* Keep one descriptive, keyboard-accessible link for the entire card. */
+.project-grid .button::after { content: ""; position: absolute; inset: 0; }
+.project-grid article:has(a:is(:hover, :focus-visible)) { background: #35393d6f; }
+.project-grid article:has(a:is(:hover, :focus-visible)) h3,
+.project-grid .button:is(:hover, :focus-visible) { color: white; border-bottom-color: #ffffff6f; }
+@media (min-width: 800px) {
+    .projects { padding-block: clamp(6rem, 12.6vw, 10.8rem); }
+    .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1500px) {
+    .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Project detail pages */
 .project-header { padding-bottom: 0; }
 .project-header p { font-size: 1.2rem; margin: 1rem 0 2rem; }
 .project-header img { margin: auto; max-height: 65vh; object-fit: contain; }
