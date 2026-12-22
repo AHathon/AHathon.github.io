@@ -1,9 +1,7 @@
 (() => {
     const background = document.querySelector('.morph-background');
     const canvas = background.querySelector('canvas');
-    const toggle = document.querySelector('.motion-toggle');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let paused = reducedMotion.matches;
     let faded = false;
     let draw;
     let frame;
@@ -84,9 +82,8 @@
     }
 
     function updatePlayback() {
-        const playing = !paused && !document.hidden && !faded;
+        const playing = !reducedMotion.matches && !document.hidden && !faded;
         background.classList.toggle('playing', playing);
-        toggle.textContent = paused ? 'Play background' : 'Pause background';
         if (playing && draw && frame === undefined) {
             frame = requestAnimationFrame(animate);
         } else if ((!playing || !draw) && frame !== undefined) {
@@ -136,15 +133,7 @@
         updatePlayback();
     });
     canvas.addEventListener('webglcontextrestored', initialize);
-    toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-        paused = !paused;
-        updatePlayback();
-    });
-    reducedMotion.addEventListener('change', event => {
-        paused = event.matches;
-        updatePlayback();
-    });
+    reducedMotion.addEventListener('change', updatePlayback);
     document.addEventListener('visibilitychange', updatePlayback);
     window.addEventListener('scroll', fadeOnScroll, { passive: true });
     window.addEventListener('resize', resize);
