@@ -3,215 +3,115 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Valkyrie Engine - Adam Hathon - Portfolio</title>
+    <title>Valkyrie Engine | C++ and OpenGL Rendering | Adam Hathon</title>
+    <meta name="description" content="Explore Adam Hathon’s C++ rendering engine, from physically based shading in OpenGL to a scene graph that loads FlatBuffers assets and runs Wren scripts.">
+    <link rel="icon" type="image/svg+xml" href="src/img/icon-rocket.svg">
+    <link rel="canonical" href="https://ahathon.github.io/valkyrie.html">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://ahathon.github.io/valkyrie.html">
+    <meta property="og:title" content="Valkyrie Engine | C++ and OpenGL Rendering | Adam Hathon">
+    <meta property="og:description" content="Explore Adam Hathon’s C++ rendering engine, from physically based shading in OpenGL to a scene graph that loads FlatBuffers assets and runs Wren scripts.">
+    <meta property="og:image" content="https://ahathon.github.io/src/img/valkyrie-img.png">
+    <meta property="og:image:alt" content="Valkyrie Engine rendering a spacecraft above a grid">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CreativeWork",
+      "name": "Valkyrie Engine",
+      "url": "https://ahathon.github.io/valkyrie.html",
+      "description": "Explore Adam Hathon’s C++ rendering engine, from physically based shading in OpenGL to a scene graph that loads FlatBuffers assets and runs Wren scripts.",
+      "author": {
+        "@type": "Person",
+        "@id": "https://ahathon.github.io/#adam-hathon",
+        "name": "Adam Hathon",
+        "url": "https://ahathon.github.io/"
+      },
+      "image": "https://ahathon.github.io/src/img/valkyrie-img.png"
+    }
+    </script>
     <link rel="stylesheet" href="src/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&family=Oswald:wght@200;300;400;500;600;700&family=Roboto+Mono:ital,wght@0,100;0,200;0,300;0,400;1,100;1,200;1,300;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;family=Oswald:wght@300;400;700&amp;display=swap" rel="stylesheet">
+    <script src="src/menu.js" defer></script>
 </head>
-
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
+<button class="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Open menu" hidden></button>
+<nav class="main-nav" id="menu" aria-label="Main">
+    <ul>
+        <li><a href="./#homeTitle">Home</a></li>
+        <li><a href="./#about">About</a></li>
+        <li><a href="./#credentials">Experience</a></li>
+        <li><a href="./#skills">Skills</a></li>
+        <li><a href="./#projects">Projects</a></li>
+        <li><a href="#contact">Contact / <span>Résumé</span></a></li>
+    </ul>
+</nav>
 
-    <div class="canvas-container" id="canvas">
-        <canvas></canvas>
+<main id="main">
+<header class="project-header">
+    <h1>Valkyrie Engine</h1>
+    <p>A C++ and OpenGL rendering engine by <a href="./">Adam Hathon</a></p>
+    <img src="src/img/valkyrie-img.png" width="1280" height="752" alt="Valkyrie Engine showing a spacecraft, scene hierarchy and camera settings">
+</header>
+<article class="project-main">
+    <div class="project-col">
+        <h2>Rendering and scripting</h2>
+        <p>I wanted to reuse the same renderer across several projects. I built Valkyrie in C++ with GLFW3 and glad, then wrote a GLSL shader for physically based rendering (PBR). The forward pipeline takes a model from vertex buffers to a tone-mapped image.</p>
+        <p>I added a scene graph to manage relationships between objects. Embedding Wren let me load models and change their positions while the engine was running, without recompiling C++.</p>
+        <figure>
+            <img src="src/img/wren.png" width="536" height="308" alt="Wren code calling Model.Load, SetPosition and Scene.AddChild" loading="lazy">
+            <figcaption>A Wren script loads the spacecraft model and attaches it to the root node.</figcaption>
+        </figure>
     </div>
-    
-    <div class="color-background" id="colorBackground">
+    <div class="project-col">
+        <h2>Loading a scene</h2>
+        <p>I used FlatBuffers to separate the initial scene data from the scripts that change it. On startup, the engine reads the scene and loads its base assets before running the main Wren scripts.</p>
+        <figure>
+            <img src="src/img/flatbuffer.png" width="283" height="198" alt="Light settings with color, intensity and ambient factor" loading="lazy">
+            <figcaption>The light definition gets compiled into the scene’s FlatBuffer.</figcaption>
+        </figure>
+        <p>My experiments with quadtrees and Perlin noise led me to explore <a href="procgen.html">procedural planet generation in Godot 4</a>.</p>
+        <details>
+            <summary>Watch the Valkyrie demo (GIF, 3.9 MB)</summary>
+            <img src="src/img/valkyrie.gif" width="600" height="338" alt="Animated demonstration of the Valkyrie rendering engine" loading="lazy">
+        </details>
     </div>
-    
-    <img class="nav-open-icon" id="open-icon" src="./src/img/menu-icon.svg" alt="" onclick="showMenu()">
-    <nav class="main-nav" id="menu">
-        <img class="nav-close-icon" id="close-icon" src="./src/img/close-icon.svg" alt="" onclick="hideMenu()">
-        <ul>
-            <li><a href="index.html#homeTitle" onclick="hideMenu()">Home</a></li>
-            <li><a href="index.html#about" onclick="hideMenu()">About</a></li>
-            <li><a href="index.html#credentials" onclick="hideMenu()">Credentials</a></li>
-            <li><a href="index.html#skills" onclick="hideMenu()">Skills</a></li>
-            <li><a href="index.html#projects" onclick="hideMenu()">Projects</a></li>
-            <li><a href="#contact" onclick="hideMenu()">CONTAct /<span>resume</span></a></li>
-        </ul>
-    </nav>
+</article>
+<a class="back-link" href="./#projects">← Back to all projects</a>
 
-<!----------- PROJECT-HEADER -------->
-
-<section class="home project-header">
-    <img src="./src/img/valkyrie-img.png" alt="">
-    <h2>Valkyrie Engine</h2>
-</section>
-<!------------ PROJECT-MAIN ------------->
-<section class="project-main">
-    <div class="wrapper">
-        <div class="text-box">
-            <div class="flex-container">
-                <div class="project-col">
-                    <p>
-                        I originally wanted to write a general purpose rendering engine that I 
-                        could use in a few project ideas, so I decided to write boilerplate code in C++ and GLFW3. 
-                        Prior to this, I had written a few other engines so I used that experience to write 
-                        something more robust. 
-                        <br><br>
-                        I wanted this engine to also implement a scene graph to make 
-                        loading multiple objects clean and easy. I took this oportunity to learn more about 
-                        PBR pipelines and so I wrote a PBR shader for it as well. 
-                        <br><br>
-                        Before I knew it, I had gotten very immersed in the project and started adding more features, like a scripting language that 
-                        you can use to load models at runtime and so on. I chose to use Wren for the scripting language because the syntax was a lot cleaner 
-                        and arguably more powerful than lua. Initializing it was also more straight-foward.
-                        <br><br>
-                        <img src="src/img/wren.png">
-                        <br>
-                        <span class="imgDesc">Fig.1: Part of a wren script used to add a model to the scenegraph.</span>
-                    </p>
-                </div>
-                <div class="project-col">
-                    <p>
-                        As time went on, it started to become more like a game engine. 
-                        I decided to implement Google's flatbuffers as a means to store load-time configuration 
-                        info and such. I got the inspiration to use flatbuffers from the modern Pokemon game engine. When the engine starts up, it reads a scene flatbuffer and loads base 
-                        assets, then the main wren scripts run. 
-                        <br><br>
-                        <img src="src/img/flatbuffer.png">
-                        <br>
-                        <span class="imgDesc">Fig.2: Light object that gets compiled to flabuffer and loaded into the scenegraph.</span>
-                        <br><br>
-                        I've begun writing more data structures like QuadTrees and various generators 
-                        like perlin noise, since I want to start moving towards procedural planet generation.
-                    </p>
-                    <h4 class="tags">
-                        <span>C++</span>
-                        <span>OpenGL</span>
-                        <span>Wren</span>
-                        <span>OpenGL Shading Language (GLSL)</span>
-                    </h4>
-                </div>
-            </div>
-        </div>
-    </div>
-    <a href="index.html#projects">
-        <button class="secondary-btn">
-            Back to all projects
-            <img src="src/img/back-icon.svg" alt="">
-        </button>
-    </a>
-</section>
-
-
-<!------------ CONTACT ------------->
-
-<section class="contact project-contact" id="contact">
+<section class="contact" id="contact">
     <h2>Contact</h2>
     <div class="wrapper">
-        <div class="flex-container">
-            <div class="flex-container">
-                <div class="img-container">
-                    <img src="./src/img//adam-photo-transparent.png" alt="Photo of Adam ">
+        <div class="contact-info">
+            <img src="src/img/adam-photo-transparent.png" width="400" height="600" alt="Adam Hathon" loading="lazy">
+            <div>
+                <h3>Work with me</h3>
+                <p>Have a role in automation, machine vision or embedded software? Send me a note about your team and what you’re building.</p>
+                <a href="mailto:a_hathon@yahoo.com">a_hathon@yahoo.com</a>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/adam-hathon/">LinkedIn</a>
+                    <a href="https://github.com/AHathon">GitHub</a>
+                    <a href="https://www.codementor.io/@a_hathon">Codementor</a>
                 </div>
-                <div class="contact-col">
-                    <p>
-                        I am eager to join your team and contribute my diverse expertise, tenacity and passion. 
-                        <br><br>
-                        Find me at:
-                    </p>
-                    <div class="flex-container">
-                        <a href="mailto:a_hathon@yahoo.com">
-                            <button class="secondary-btn">a_hathon@yahoo.com</button>
-                        </a>
-                        <a href="https://www.linkedin.com/in/adam-hathon/" target="_blank">
-                            <button class="secondary-btn">LinkedIn</button>
-                        </a>
-                        <a href="https://github.com/ahathon" target="_blank">
-                            <button class="secondary-btn">Github</button>
-                        </a>
-                        <a href="https://www.codementor.io/@a_hathon" target="_blank">
-                            <button class="secondary-btn" >Codementor</button>
-                        </a>
-                    </div>
-                    <a href="./src/Adam_Hathon_-_Resume.pdf" download="" target="_blank">
-                        <button>
-                            DOWNLOAD RESUME
-                            <img src="./src/img/pdf-icon.svg" alt="">
-                        </button>
-                    </a>
-                </div>
-            </div>
-            <div class="contact-form-container contact-col">
-                <h4>Let's connect</h4>
-                <div class="contact-form" method="post">
-                    <form action="https://formspree.io/f/moqzpnyq" method="POST">
-                        <div class="flex form-flex">
-                            <div class="form-col">
-                                <input type="text" name="name" placeholder="Name" required>
-                                <input type="email" name="email" placeholder="Email" required>
-                            </div>
-                            <div class="form-col">
-                                <textarea name="message" placeholder="Message" required></textarea>
-                                <button type="submit" class="hero-btn">SEND MESSAGE</button>
-                            </div>
-                        </div>
-                    </form>    
-                </div>
+                <a class="button" href="src/Adam_Hathon_-_Resume.pdf" download>
+                    Download résumé <img src="src/img/pdf-icon.svg" width="24" height="24" alt=" (PDF)">
+                </a>
             </div>
         </div>
+        <form action="https://formspree.io/f/moqzpnyq" method="POST">
+            <label for="name">Name</label>
+            <input id="name" type="text" name="name" autocomplete="name" required>
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" autocomplete="email" required>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+            <button type="submit">Send message</button>
+        </form>
     </div>
 </section>
-
-
-
-<!------------ FOOTER ------------->
-
-<!-- <section class="footer">
-</section> -->
-
-
-<!----JavaScript for toggle menu---->
-<script>
-    const menu = document.getElementById("menu");
-    const closeIcon = document.getElementById("close-icon");
-    const openIcon = document.getElementById("open-icon");
-
-    function showMenu() {
-        menu.style.opacity = 1;
-        menu.style.zIndex = 22;
-        openIcon.style.display = 'none';
-        closeIcon.style.display = 'block';
-    }
-    function hideMenu() {
-        menu.style.opacity = 0;
-        menu.style.zIndex = -1;
-        closeIcon.style.display = 'none';
-        openIcon.style.display = 'block';
-    }
-</script> 
-
-<!-- Background fade out and other scroll animations -->
-<script src="./src/scroll-animations.js" type="module"></script>
-
-<!---- JavaScript for scrolling to sections smoothly ---->
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-      // Smooth scrolling for anchor links
-      const smoothScrollLinks = document.querySelectorAll("a[href^='#']");
-      const scrollMargin = 0;
-  
-      smoothScrollLinks.forEach(function(link) {
-        link.addEventListener("click", function(e) {
-          e.preventDefault();
-  
-          const target = document.querySelector(this.hash);
-          if (target) {
-            const targetOffset = target.offsetTop;
-            window.scrollTo({
-              top: targetOffset - scrollMargin,
-              behavior: "smooth",
-            });
-          }
-        });
-      });
-    });
-</script>
-
-    
+</main>
 </body>
-
 </html>

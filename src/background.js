@@ -1,104 +1,153 @@
-import * as THREE from 'https://cdn.skypack.dev/three@v0.122.0';
+(() => {
+    const background = document.querySelector('.morph-background');
+    const canvas = background.querySelector('canvas');
+    const toggle = document.querySelector('.motion-toggle');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = reducedMotion.matches;
+    let faded = false;
+    let draw;
+    let frame;
+    let previousTime;
+    let elapsed = 0;
 
-function randomInteger(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
-function rgb(r, g, b) {
-    return new THREE.Vector3(r, g, b);
-}
-document.addEventListener("DOMContentLoaded", function(e) {
-   
-    const renderer = new THREE.WebGLRenderer();
-    renderer.setSize( window.innerWidth, window.innerHeight );
-    document.body.appendChild( renderer.domElement );
-    
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera( 75, window.innerWidth / window.innerHeight, 100, 500 );
-  
-    // responsive resizing handler
-    function onWindowResize() {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-    
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    }
-    window.addEventListener("resize", onWindowResize, false);
-
-    // 
-    
-    let vCheck = false;
-
-    camera.position.z = 5;
-
-    var randomisePosition = new THREE.Vector2(1, 2);
-
-    var R = function(x, y, t) {
-        return( Math.floor(192 + 64*Math.cos( (x*x-y*y)/3000 + t )) );
-    }
-     
-    var G = function(x, y, t) {
-        return( Math.floor(192 + 64*Math.sin( (x*x*Math.cos(t/4)+y*y*Math.sin(t/3))/3000 ) ) );
-    }
-      
-    var B = function(x, y, t) {
-        return( Math.floor(192 + 64*Math.sin( 5*Math.sin(t/9) + ((x-10)*(x-10)+(y-10)*(y-10))/110) ));
-    }
-    let sNoise = document.querySelector('#snoise-function').textContent
-    let geometry = new THREE.PlaneGeometry(window.innerWidth / 2, 400, 100, 100);
-    let material = new THREE.ShaderMaterial({
-        uniforms: {
-            u_bg: {type: 'v3', value: rgb(23, 27, 34)},
-            u_bgMain: {type: 'v3', value: rgb(23, 27, 34)},
-            u_color1: {type: 'v3', value: rgb(23, 27, 34)},
-            u_color2: {type: 'v3', value: rgb(0, 17, 34)},
-            u_time: {type: 'f', value: 10},
-            u_randomisePosition: { type: 'v2', value: randomisePosition }
-        },
-        fragmentShader: sNoise + document.querySelector('#fragment-shader').textContent,
-        vertexShader: sNoise + document.querySelector('#vertex-shader').textContent,
-    });
-
-    let mesh = new THREE.Mesh(geometry, material);
-    mesh.position.set(-200, 270, -280);
-    mesh.scale.multiplyScalar(4);
-    mesh.rotationX = -1.0;
-    mesh.rotationY = 0.0;
-    mesh.rotationZ = 0.1;
-    scene.add(mesh);
-
-    renderer.render( scene, camera );
-    let t = 0;
-    let j = 0;
-    let x = randomInteger(0, 32);
-    let y = randomInteger(0, 32);
-    const animate = function () {
-        requestAnimationFrame( animate );
-        renderer.render( scene, camera );
-        mesh.material.uniforms.u_randomisePosition.value = new THREE.Vector2(j, j);
-        
-        mesh.material.uniforms.u_color1.value = new THREE.Vector3(R(x,y,t/2), G(x,y,t/2), B(x,y,t/2));
-
-        mesh.material.uniforms.u_time.value = t;
-        if(t % 0.1 == 0) {         
-            if(vCheck == false) {
-                x -= 1;
-                if(x <= 0) {
-                    vCheck = true;
-                }
-            } else {
-                x += 1;
-                if(x >= 32) {
-                    vCheck = false;
-                }
-
+    function createRenderer(gl) {
+        const program = gl.createProgram();
+        const noise = document.getElementById('snoise-function').textContent;
+        function attach(type, id) {
+            const shader = gl.createShader(type);
+            const source = document.getElementById(id).textContent;
+            gl.shaderSource(shader, 'precision highp float;\n' + noise + source);
+            gl.compileShader(shader);
+            if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                throw new Error(gl.getShaderInfoLog(shader));
             }
+            gl.attachShader(program, shader);
+            gl.deleteShader(shader);
         }
 
-        // Increase t by a certain value every frame
-        j = j + 0.005;
-        t = t + 0.01;
-    };
-    animate();
-  
-});
+        attach(gl.VERTEX_SHADER, 'vertex-shader');
+        attach(gl.FRAGMENT_SHADER, 'fragment-shader');
+        gl.linkProgram(program);
+        if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+            throw new Error(gl.getProgramInfoLog(program));
+        }
+        gl.useProgram(program);
+
+        // The vertex shader displaces a grid of UV coordinates into a curved plane.
+        const segments = 100;
+        const grid = [];
+        const indices = [];
+        for (let row = 0; row <= segments; row++) {
+            for (let col = 0; col <= segments; col++) {
+                grid.push(col / segments, row / segments);
+                if (col === segments || row === segments) continue;
+                const a = row * (segments + 1) + col;
+                const b = a + segments + 1;
+                indices.push(a, a + 1, b, b, a + 1, b + 1);
+            }
+        }
+        gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(grid), gl.STATIC_DRAW);
+        gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+        gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), gl.STATIC_DRAW);
+        const uv = gl.getAttribLocation(program, 'uv');
+        gl.enableVertexAttribArray(uv);
+        gl.vertexAttribPointer(uv, 2, gl.FLOAT, false, 0, 0);
+
+        const size = gl.getUniformLocation(program, 'u_size');
+        const position = gl.getUniformLocation(program, 'u_randomisePosition');
+        const color = gl.getUniformLocation(program, 'u_color1');
+        const time = gl.getUniformLocation(program, 'u_time');
+        const x = Math.random() * 32;
+        const y = Math.random() * 32;
+
+        return seconds => {
+            const t = seconds * 0.45;
+            gl.viewport(0, 0, canvas.width, canvas.height);
+            gl.uniform2f(size, canvas.width, canvas.height);
+            gl.uniform2f(position, t, t);
+            gl.uniform1f(time, 2 * t);
+            gl.uniform3f(color,
+                192 + 64 * Math.cos((x*x - y*y) / 3000 + t),
+                192 + 64 * Math.sin((x*x * Math.cos(t/4) + y*y * Math.sin(t/3)) / 3000),
+                192 + 64 * Math.sin(5 * Math.sin(t/9) + ((x-10)**2 + (y-10)**2) / 110)
+            );
+            gl.drawElements(gl.TRIANGLES, indices.length, gl.UNSIGNED_SHORT, 0);
+        };
+    }
+
+    function animate(now) {
+        if (previousTime !== undefined) elapsed += (now - previousTime) / 1000;
+        previousTime = now;
+        draw(elapsed);
+        frame = requestAnimationFrame(animate);
+    }
+
+    function updatePlayback() {
+        const playing = !paused && !document.hidden && !faded;
+        background.classList.toggle('playing', playing);
+        toggle.textContent = paused ? 'Play background' : 'Pause background';
+        if (playing && draw && frame === undefined) {
+            frame = requestAnimationFrame(animate);
+        } else if ((!playing || !draw) && frame !== undefined) {
+            cancelAnimationFrame(frame);
+            previousTime = undefined;
+            frame = undefined;
+        }
+    }
+
+    function fadeOnScroll() {
+        // Dim the backdrop as the text sections enter, then stop rendering once invisible.
+        const offset = Math.max(0, window.scrollY);
+        const opacity = Math.max(0, 1 - offset / 4000) / (1 + offset / 320);
+        if (faded && !opacity) return;
+        background.style.opacity = opacity;
+        if (faded !== (opacity === 0)) {
+            faded = opacity === 0;
+            updatePlayback();
+        }
+    }
+
+    function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        draw?.(elapsed);
+    }
+
+    function initialize() {
+        const gl = canvas.getContext('webgl', { alpha: false, depth: false });
+        try {
+            draw = gl && createRenderer(gl);
+        } catch (error) {
+            console.warn('Using CSS background', error);
+            draw = null;
+        }
+        canvas.hidden = !draw;
+        background.classList.toggle('fallback', !draw);
+        resize();
+        updatePlayback();
+    }
+
+    canvas.addEventListener('webglcontextlost', event => {
+        event.preventDefault();
+        draw = null;
+        canvas.hidden = true;
+        background.classList.add('fallback');
+        updatePlayback();
+    });
+    canvas.addEventListener('webglcontextrestored', initialize);
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+        paused = !paused;
+        updatePlayback();
+    });
+    reducedMotion.addEventListener('change', event => {
+        paused = event.matches;
+        updatePlayback();
+    });
+    document.addEventListener('visibilitychange', updatePlayback);
+    window.addEventListener('scroll', fadeOnScroll, { passive: true });
+    window.addEventListener('resize', resize);
+    fadeOnScroll();
+    initialize();
+})();
